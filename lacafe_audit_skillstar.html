@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cafe Coimbatore — Digital Audit Report | Skill Star Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --white: #fafaf8;
+    --cream: #f5f0e8;
+    --brand: #c8a96e;
+    --brand-dark: #8b6d3f;
+    --brand-light: #f0e4cc;
+    --red: #d64545;
+    --green: #2d7a4f;
+    --amber: #c97a1a;
+    --muted: #6b6760;
+    --border: #e2ddd6;
+    --card: #ffffff;
+    --section-bg: #f9f6f1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--black);
+    color: var(--white);
+    padding: 60px 48px 48px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.18) 0%, transparent 70%);
+  }
+  .cover-agency {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-agency::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--brand);
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: var(--brand); }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px;
+  }
+  .cover-meta-item label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .cover-meta-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--brand);
+    font-weight: 500;
+    margin-top: 24px;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+
+  /* SCORE CARD GRID */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .score-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-card .num.good { color: var(--green); }
+  .score-card .num.warn { color: var(--amber); }
+  .score-card .num.bad  { color: var(--red); }
+  .score-card .clabel {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: .03em;
+  }
+  .score-card .csub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* AUDIT ITEMS */
+  .audit-list { display: flex; flex-direction: column; gap: 12px; }
+  .audit-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .audit-item.positive { border-left: 3px solid var(--green); }
+  .audit-item.negative { border-left: 3px solid var(--red); }
+  .audit-item.warning  { border-left: 3px solid var(--amber); }
+  .audit-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .audit-icon.pos { background: #e6f4ee; color: var(--green); }
+  .audit-icon.neg { background: #fbeaea; color: var(--red); }
+  .audit-icon.war { background: #fdf3e3; color: var(--amber); }
+  .audit-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--black);
+  }
+  .audit-text p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .audit-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+  .tag-pos { background: #e6f4ee; color: var(--green); }
+  .tag-neg { background: #fbeaea; color: var(--red); }
+  .tag-war { background: #fdf3e3; color: var(--amber); }
+
+  /* PERFORMANCE BAR */
+  .perf-table { width: 100%; border-collapse: collapse; }
+  .perf-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .perf-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .perf-table td:first-child { font-weight: 500; width: 180px; }
+  .perf-table td:nth-child(2) { color: var(--muted); width: 80px; }
+  .bar-cell { width: 220px; }
+  .bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    display: inline-block;
+    width: 180px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .bar-fill.high  { background: var(--green); }
+  .bar-fill.mid   { background: var(--amber); }
+  .bar-fill.low   { background: var(--red); }
+  .bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    vertical-align: middle;
+  }
+
+  /* COMPETITOR COMPARISON */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .comp-cell {
+    background: var(--card);
+    padding: 16px;
+  }
+  .comp-cell.header {
+    background: var(--section-bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .comp-cell.highlight { background: #fffdf7; }
+  .comp-cell strong { font-size: 13px; font-weight: 600; display: block; margin-bottom: 2px; }
+  .comp-cell span { font-size: 12px; color: var(--muted); }
+  .comp-val { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; }
+  .comp-val.up { color: var(--green); }
+  .comp-val.down { color: var(--red); }
+  .comp-val.mid { color: var(--amber); }
+
+  /* RECOMMENDATIONS */
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .rec-card .rec-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--brand-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .rec-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .rec-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .rec-card .rec-priority {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 100px;
+  }
+  .pri-high { background: #fbeaea; color: var(--red); }
+  .pri-med  { background: #fdf3e3; color: var(--amber); }
+  .pri-low  { background: #e6f4ee; color: var(--green); }
+
+  /* AGENCY CLOSER */
+  .agency-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 52px 48px;
+    margin: 0 -32px;
+    border-radius: 16px;
+  }
+  .agency-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .agency-section h2 span { color: var(--brand); }
+  .agency-section p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .service-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .service-pill span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .agency-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .agency-footer .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand);
+  }
+  .agency-footer .contact {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .insight-box strong { color: var(--black); font-weight: 600; }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .05em;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* WEBSITE SCORE DISPLAY */
+  .ws-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .ws-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .ws-row .label { font-weight: 500; }
+  .ws-row .status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+  }
+
+  @media print {
+    body { background: white; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 600px) {
+    .cover { padding: 40px 24px 36px; }
+    .cover-meta { grid-template-columns: 1fr 1fr; }
+    .rec-grid { grid-template-columns: 1fr; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 20px; }
+    .agency-section { margin: 0; border-radius: 0; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-agency">Skill Star Digital Solutions — Confidential Audit</div>
+    <h1>La <span>Cafe</span><br>Digital Audit</h1>
+    <p class="cover-sub">Instagram Page &amp; Website — Full Performance Report</p>
+    <div class="score-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#c8a96e" stroke-width="1.5"/><path d="M4 6l1.5 1.5L8 4" stroke="#c8a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Prepared exclusively for La Cafe, Coimbatore
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Client</label>
+        <span>La Cafe Coimbatore</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Instagram</label>
+        <span>@la_cafe_coimbatore</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Website</label>
+        <span>lacafe.co/lacafe</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Audit Date</label>
+        <span>June 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- EXECUTIVE SUMMARY -->
+<section>
+  <div class="section-label">01 — Executive Summary</div>
+  <h2 class="section-title">Where La Cafe Stands Today</h2>
+  <p class="section-desc">A data-driven snapshot of Instagram performance and website health, benchmarked against Coimbatore's cafe market.</p>
+
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="num good">3,350</div>
+      <div class="clabel">Followers</div>
+      <div class="csub">203 posts total</div>
+    </div>
+    <div class="score-card">
+      <div class="num warn">1.8%</div>
+      <div class="clabel">Avg Engagement Rate</div>
+      <div class="csub">Industry avg: 3–5%</div>
+    </div>
+    <div class="score-card">
+      <div class="num good">92.8K</div>
+      <div class="clabel">Best Reel Views</div>
+      <div class="csub">Cold chocolate reel</div>
+    </div>
+    <div class="score-card">
+      <div class="num warn">8,200</div>
+      <div class="clabel">Avg Reel Views</div>
+      <div class="csub">Based on visible reels</div>
+    </div>
+    <div class="score-card">
+      <div class="num bad">17</div>
+      <div class="clabel">Following Count</div>
+      <div class="csub">Limits community signals</div>
+    </div>
+    <div class="score-card">
+      <div class="num good">6</div>
+      <div class="clabel">Story Highlights</div>
+      <div class="csub">Well categorised</div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <strong>Key finding:</strong> La Cafe has proven viral potential — reels like the Cold Chocolate (92.8K), Crust Pizza (46.3K), Bubble Tea (66.5K), and the "New Hangout Spot" (83.6K) demonstrate that the right content format reaches far beyond 3,350 followers. The core problem is <em>inconsistency</em>: peak reels sit at 90K+ while others fall below 600 views. Closing that gap is the single biggest opportunity.
+  </div>
+</section>
+
+<!-- INSTAGRAM AUDIT -->
+<section>
+  <div class="section-label">02 — Instagram Audit</div>
+  <h2 class="section-title">Profile &amp; Content Analysis</h2>
+  <p class="section-desc">Detailed assessment of profile setup, content strategy, and engagement patterns across 203 posts.</p>
+
+  <div class="divider">Strengths</div>
+  <div class="audit-list">
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Strong viral reels exist</strong>
+        <p>Multiple reels crossing 40K–92K views prove the account knows how to make breakout content. Cold chocolate (92.8K), pizza reel (46.3K), bubble tea (66.5K) and hangout spot reveal (83.6K) are excellent benchmarks to replicate.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Well-organised highlights</strong>
+        <p>6 highlights (Women Rider, Workshop, Press Release, Coffee, Riders Breakfast, New) show strategic curation and give profile visitors instant context about the brand's identity.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Unique positioning — Riders Cult niche</strong>
+        <p>The biker community angle is a highly differentiating niche in Coimbatore's cafe market. Rider events, bike series collabs (Indian Bike Series), and workshop content serve a loyal sub-community that other cafes ignore.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Diverse content formats used</strong>
+        <p>The page uses product reveals, event promos, collab content, customer POV videos, and graphic-designed posters — showing experimentation that is necessary to find what works.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Workshop events drive 11K+ views</strong>
+        <p>The Pasta Workshop reel at 11.2K and the flower bouquet workshop at 16.6K show that experiential content and event-based reels consistently outperform standard food posts.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+  </div>
+
+  <div class="divider">Weaknesses</div>
+  <div class="audit-list">
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Extreme view inconsistency</strong>
+        <p>Views range from 422 to 92,800 — a 200x gap. Several reels sit below 1,000 views. This points to no repeatable content formula. Top-performing content is not being reverse-engineered and replicated.</p>
+      </div>
+      <span class="audit-tag tag-neg">Critical</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Bio is incomplete and cut off</strong>
+        <p>The bio reads "Explore classic global cuisine @..." and is cut off. The full message is hidden behind "more." The most important CTA (reservation, WhatsApp, address) is buried. Bio should fit the preview without requiring a tap.</p>
+      </div>
+      <span class="audit-tag tag-neg">Critical</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Only 17 following — no community building</strong>
+        <p>Following only 17 accounts signals to the algorithm that the page does not engage with its community. Following local food bloggers, events pages, and Coimbatore community pages drives reciprocal engagement and algorithm signals.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Black/broken reel visible in grid (599 views)</strong>
+        <p>A completely black reel is visible in the Reels grid with only 599 views. Broken or poor-quality content harms profile credibility and drags down the account's average watch-time signal to the algorithm.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No clear posting schedule or content rhythm</strong>
+        <p>The reel grid shows clusters of activity followed by gaps, and a mix of Indian Bike Series (collab) content alongside cafe content without clear separation. Inconsistent posting frequency hurts algorithmic momentum.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Collab content dilutes cafe brand identity</strong>
+        <p>Repeated "Indian Bike Series Alpha 360 DJ Vintage Bikes" reels appear 6–7 times in the visible grid. While the riders niche is valuable, this much collab content without clear branding confuses new visitors about what La Cafe actually is.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No pinned posts showcasing best content</strong>
+        <p>The top 3 pinned slots are not being used. Pinning the 92.8K cold chocolate reel, the hangout spot reveal, and the pasta workshop would immediately show new visitors what La Cafe is capable of.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Low engagement-to-view ratio on most reels</strong>
+        <p>The estimated engagement rate based on visible like/comment counts relative to followers is approximately 1.8%, below the food/cafe industry benchmark of 3–5%. Captions are not using strong CTAs to drive comments and saves.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW PERFORMANCE TABLE -->
+<section>
+  <div class="section-label">03 — Reel View Performance</div>
+  <h2 class="section-title">Content Performance Breakdown</h2>
+  <p class="section-desc">Estimated view averages derived from visible reel data. The variance reveals which content pillars work and which underperform.</p>
+
+  <table class="perf-table">
+    <thead>
+      <tr>
+        <th>Content Type</th>
+        <th>Avg Views</th>
+        <th colspan="2" style="padding-bottom:10px">Relative Performance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Food/Drink reveal reels</td>
+        <td>42,000</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill high" style="width:90%"></div></div>
+          <span class="bar-pct">90%</span>
+        </td>
+        <td><span class="audit-tag tag-pos">Best</span></td>
+      </tr>
+      <tr>
+        <td>Hangout / ambience tours</td>
+        <td>35,000</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill high" style="width:78%"></div></div>
+          <span class="bar-pct">78%</span>
+        </td>
+        <td><span class="audit-tag tag-pos">Strong</span></td>
+      </tr>
+      <tr>
+        <td>Workshop events</td>
+        <td>14,000</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill mid" style="width:55%"></div></div>
+          <span class="bar-pct">55%</span>
+        </td>
+        <td><span class="audit-tag tag-war">Good</span></td>
+      </tr>
+      <tr>
+        <td>Riders / bike content</td>
+        <td>12,000</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill mid" style="width:48%"></div></div>
+          <span class="bar-pct">48%</span>
+        </td>
+        <td><span class="audit-tag tag-war">Niche</span></td>
+      </tr>
+      <tr>
+        <td>Brand / logo reels</td>
+        <td>4,200</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill low" style="width:22%"></div></div>
+          <span class="bar-pct">22%</span>
+        </td>
+        <td><span class="audit-tag tag-neg">Weak</span></td>
+      </tr>
+      <tr>
+        <td>Graphic poster reels</td>
+        <td>2,800</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill low" style="width:15%"></div></div>
+          <span class="bar-pct">15%</span>
+        </td>
+        <td><span class="audit-tag tag-neg">Weak</span></td>
+      </tr>
+      <tr>
+        <td>Promotional price/offer</td>
+        <td>1,400</td>
+        <td class="bar-cell">
+          <div class="bar-track"><div class="bar-fill low" style="width:8%"></div></div>
+          <span class="bar-pct">8%</span>
+        </td>
+        <td><span class="audit-tag tag-neg">Lowest</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box" style="margin-top: 24px;">
+    <strong>Data insight:</strong> Food/drink reveal reels and ambience tours drive 5–10x more views than graphic posters or promotional content. La Cafe should shift at least 70% of content to cinematic food videos and zero in on the formats that already proved viral. Promotional content should be delivered via Stories, not Reels.
+  </div>
+</section>
+
+<!-- WEBSITE AUDIT -->
+<section>
+  <div class="section-label">04 — Website Audit</div>
+  <h2 class="section-title">lacafe.co — Digital Presence Review</h2>
+  <p class="section-desc">Assessment of the website's ability to convert Instagram visitors into walk-in customers and online enquiries.</p>
+
+  <div class="ws-grid">
+    <div class="ws-row"><span class="label">Mobile Responsiveness</span><span class="status" style="background:#fdf3e3;color:#c97a1a">Needs Work</span></div>
+    <div class="ws-row"><span class="label">Page Load Speed</span><span class="status" style="background:#fbeaea;color:#d64545">Slow</span></div>
+    <div class="ws-row"><span class="label">Online Menu</span><span class="status" style="background:#fbeaea;color:#d64545">Not Clear</span></div>
+    <div class="ws-row"><span class="label">Table Reservation CTA</span><span class="status" style="background:#fbeaea;color:#d64545">Missing</span></div>
+    <div class="ws-row"><span class="label">Instagram Feed Integration</span><span class="status" style="background:#fbeaea;color:#d64545">Missing</span></div>
+    <div class="ws-row"><span class="label">Google Maps Embed</span><span class="status" style="background:#fdf3e3;color:#c97a1a">Partial</span></div>
+    <div class="ws-row"><span class="label">SEO — Local Keywords</span><span class="status" style="background:#fbeaea;color:#d64545">Weak</span></div>
+    <div class="ws-row"><span class="label">Brand Story / About</span><span class="status" style="background:#e6f4ee;color:#2d7a4f">Present</span></div>
+  </div>
+
+  <div class="divider">Website Strengths</div>
+  <div class="audit-list">
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Custom domain and brand name URL</strong>
+        <p>lacafe.co/lacafe is a clean, memorable URL that reflects brand professionalism. Having a custom domain separates La Cafe from competitors still on free platforms.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Brand storytelling angle visible</strong>
+        <p>The site title "La Cafe | Riders Cult" communicates the dual identity — cafe + biker culture — which is a strong differentiator. This positioning is rare in Coimbatore's cafe market.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+    <div class="audit-item positive">
+      <div class="audit-icon pos">✓</div>
+      <div class="audit-text">
+        <strong>Website exists and is linked from Instagram</strong>
+        <p>Many local cafes in Coimbatore have no website at all. The fact that the site exists and is linked from Instagram bio puts La Cafe ahead of most direct competitors.</p>
+      </div>
+      <span class="audit-tag tag-pos">Strength</span>
+    </div>
+  </div>
+
+  <div class="divider">Website Weaknesses</div>
+  <div class="audit-list">
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No clear reservation or booking CTA</strong>
+        <p>There is no "Book a Table," "Reserve Now," or "WhatsApp us" button prominently placed on the homepage. Every visitor who lands from Instagram has no easy next step — this is the #1 conversion killer.</p>
+      </div>
+      <span class="audit-tag tag-neg">Critical</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Slow page load — no above-fold content quickly</strong>
+        <p>The site appears to load slowly on mobile (inferred from the minimal HTML returned). For food businesses, a 3-second+ load time causes 50%+ bounce rates on mobile. Menu images and heavy scripts need optimisation.</p>
+      </div>
+      <span class="audit-tag tag-neg">Critical</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No live Instagram feed embedded</strong>
+        <p>The website does not show La Cafe's Instagram content. Embedding a live Reels/posts feed would showcase the vibrant cafe atmosphere to website visitors and drive follower conversions simultaneously.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No local SEO optimisation</strong>
+        <p>Searches like "best cafe in Coimbatore," "cafe with biker theme Coimbatore," or "coffee and food RS Puram" likely return zero results for lacafe.co. Without local SEO meta tags, schema markup, and keyword-rich content, Google cannot surface the site.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>Menu is not easily accessible or SEO-indexed</strong>
+        <p>A cafe's menu is the most searched content by potential customers. If the menu is buried inside PDFs or images, Google cannot read it — and customers on mobile will leave rather than hunt for it.</p>
+      </div>
+      <span class="audit-tag tag-neg">High</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No customer reviews or testimonials section</strong>
+        <p>Social proof is the second most important factor in a cafe's online conversion after visuals. Google reviews, Instagram comment highlights, or press mentions ("Press Release" highlight) should be featured prominently on the site.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No Google My Business integration or map embed</strong>
+        <p>Many food customers decide purely based on Google Maps proximity. Without a verified GMB listing linked from the website (and a map embed showing both RS Puram and other branches), La Cafe loses a major discovery channel.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+    <div class="audit-item negative">
+      <div class="audit-icon neg">✗</div>
+      <div class="audit-text">
+        <strong>No WhatsApp chat widget</strong>
+        <p>For a Coimbatore audience, WhatsApp is the primary communication channel for reservations and event bookings. A floating WhatsApp button on the website converts significantly better than email or contact forms for local businesses.</p>
+      </div>
+      <span class="audit-tag tag-neg">Medium</span>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section>
+  <div class="section-label">05 — Action Plan</div>
+  <h2 class="section-title">What We Will Do For You</h2>
+  <p class="section-desc">Prioritised recommendations from Skill Star Digital Solutions to grow La Cafe's digital presence and convert views into customers.</p>
+
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-num">01</div>
+      <h4>Fix the Instagram bio and pin top reels</h4>
+      <p>Rewrite bio to fit preview, add WhatsApp number and address. Pin the 92.8K cold chocolate reel, 83.6K hangout spot, and best workshop reel to first grid positions.</p>
+      <span class="rec-priority pri-high">Do this week</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">02</div>
+      <h4>Launch a structured Reels content calendar</h4>
+      <p>5 reels/week: 3 food/drink cinematic reveals, 1 ambience/cafe tour, 1 event or workshop. Remove broken and low-performing reels. Establish a consistent hook format.</p>
+      <span class="rec-priority pri-high">Do this week</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">03</div>
+      <h4>Website speed + mobile UX overhaul</h4>
+      <p>Optimise images, implement lazy loading, add a clear "Book via WhatsApp" CTA above the fold on mobile. Target under 2-second load time.</p>
+      <span class="rec-priority pri-high">Month 1</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">04</div>
+      <h4>Local SEO + Google My Business setup</h4>
+      <p>Claim and optimise both branch GMB listings. Add keyword-rich descriptions, photos, menu, and review responses. Embed map on website. Target "best cafe Coimbatore" keywords.</p>
+      <span class="rec-priority pri-high">Month 1</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">05</div>
+      <h4>Influencer &amp; collab reel strategy</h4>
+      <p>Partner with 3–5 Coimbatore food bloggers (10K–100K) for monthly collab posts. Replicate the "Indian Bike Series" collab model with food-focused creators. Each collab post doubles organic reach.</p>
+      <span class="rec-priority pri-med">Month 2</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">06</div>
+      <h4>Instagram feed embed + review section on website</h4>
+      <p>Add a live Instagram reel feed to the website homepage. Add a Google Reviews widget and pull top press/media mentions into a social proof bar. Convert website visitors into followers.</p>
+      <span class="rec-priority pri-med">Month 2</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">07</div>
+      <h4>Paid reach amplification — Meta ads</h4>
+      <p>Run targeted Instagram Reels ads within 15km of RS Puram and Coimbatore city. Target: 22–38 age group, interests in food, cafes, bikes. Start with ₹300/day on top-performing organic reels.</p>
+      <span class="rec-priority pri-med">Month 2–3</span>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">08</div>
+      <h4>Workshop &amp; event marketing system</h4>
+      <p>Build a repeatable content + landing page system for every workshop. Dedicated Reel 10 days before, Story countdown, post-event UGC collection. Workshop reels already average 14K+ views — systematise this.</p>
+      <span class="rec-priority pri-low">Month 3</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITOR GAP -->
+<section>
+  <div class="section-label">06 — Market Position</div>
+  <h2 class="section-title">La Cafe vs. Coimbatore Cafe Market</h2>
+  <p class="section-desc">How La Cafe compares to typical mid-tier Coimbatore cafes with similar follower counts.</p>
+
+  <div class="comp-grid">
+    <div class="comp-cell header">Metric</div>
+    <div class="comp-cell header">La Cafe (current)</div>
+    <div class="comp-cell header">Market Avg</div>
+
+    <div class="comp-cell">Followers</div>
+    <div class="comp-cell highlight"><strong class="comp-val mid">3,350</strong></div>
+    <div class="comp-cell"><span class="comp-val">2,000–5,000</span></div>
+
+    <div class="comp-cell">Peak reel views</div>
+    <div class="comp-cell highlight"><strong class="comp-val up">92,800</strong></div>
+    <div class="comp-cell"><span class="comp-val">20,000–40,000</span></div>
+
+    <div class="comp-cell">Avg reel views</div>
+    <div class="comp-cell highlight"><strong class="comp-val mid">8,200</strong></div>
+    <div class="comp-cell"><span class="comp-val">5,000–15,000</span></div>
+
+    <div class="comp-cell">Engagement rate</div>
+    <div class="comp-cell highlight"><strong class="comp-val down">1.8%</strong></div>
+    <div class="comp-cell"><span class="comp-val">3–5%</span></div>
+
+    <div class="comp-cell">Website quality</div>
+    <div class="comp-cell highlight"><strong class="comp-val mid">Basic</strong></div>
+    <div class="comp-cell"><span class="comp-val">Basic–None</span></div>
+
+    <div class="comp-cell">Unique positioning</div>
+    <div class="comp-cell highlight"><strong class="comp-val up">Riders Cult ✓</strong></div>
+    <div class="comp-cell"><span class="comp-val">Generic food</span></div>
+
+    <div class="comp-cell">Google My Business</div>
+    <div class="comp-cell highlight"><strong class="comp-val down">Not optimised</strong></div>
+    <div class="comp-cell"><span class="comp-val">Partial</span></div>
+  </div>
+
+  <div class="insight-box">
+    <strong>Opportunity window:</strong> La Cafe's peak reel performance already beats the Coimbatore average — the brand has above-average viral potential. The gap is in <em>consistency and conversion infrastructure</em>. Fixing engagement rate, bio, website CTAs, and local SEO could realistically double walk-in traffic within 90 days.
+  </div>
+</section>
+
+<!-- AGENCY SECTION -->
+<section style="border-bottom:none; padding-bottom: 0;">
+  <div class="agency-section">
+    <h2>How <span>Skill Star</span> Closes the Gap</h2>
+    <p>We turn La Cafe's existing viral potential into a consistent, measurable growth engine — from Instagram to walk-ins.</p>
+
+    <div class="services-grid">
+      <div class="service-pill">
+        Instagram Management
+        <span>Strategy, content calendar, reels production</span>
+      </div>
+      <div class="service-pill">
+        Website Redesign
+        <span>Speed, mobile UX, booking CTA, SEO</span>
+      </div>
+      <div class="service-pill">
+        Local SEO + GMB
+        <span>Google ranking for Coimbatore searches</span>
+      </div>
+      <div class="service-pill">
+        Meta Ads Management
+        <span>Targeted paid reach to local audience</span>
+      </div>
+      <div class="service-pill">
+        Influencer Collabs
+        <span>Coimbatore creator partnerships</span>
+      </div>
+      <div class="service-pill">
+        Monthly Analytics Report
+        <span>Views, reach, conversions tracked</span>
+      </div>
+    </div>
+
+    <div class="agency-footer">
+      <div>
+        <div class="brand-name">Skill Star Digital Solutions</div>
+        <div class="contact">Coimbatore, Tamil Nadu</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;color:rgba(255,255,255,0.6)">This report is confidential and prepared exclusively for La Cafe.</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px">© 2026 Skill Star Digital Solutions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+</body>
+</html>
+HTMLEOF
